@@ -5,7 +5,7 @@ output: html_document
 ---
 
 ## Versioni di SIconfronta con relative modifiche
--   v1.3.0:
+-   v1.3.0 del 30 dicembre 2026:
     -   il report pdf è creato con Quarto e Typst, senza LaTeX;
     -   il riepilogo Word contiene i grafici e gli intervalli di confidenza completi;
     -   i nomi e i testi inseriti dall'utente sono riportati come scritti;
@@ -13,7 +13,7 @@ output: html_document
     -   la legenda dei grafici riporta sempre i simboli dei punti rimossi e non rimossi;
     -   importati i file csv con punto e virgola e separatore decimale punto anche se contengono colonne di numeri interi;
     -   aggiornate le pagine informative.
--   v1.2.1, distribuita insieme alla v1.3.0:
+-   v1.2.1 del 30 dicembre 2026, distribuita insieme alla v1.3.0:
     -   corretto l'esito del t-test per valori di _t_ sperimentale maggiori o uguali a 10;
     -   l'esito del test F è basato sul _p_-value esatto e non su quello arrotondato;
     -   corretti i _p_-value maggiori di 1 e i confronti tra gruppi con valori uguali;
