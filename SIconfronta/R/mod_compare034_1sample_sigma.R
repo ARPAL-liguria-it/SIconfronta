@@ -137,14 +137,14 @@ mod_compare034_1sample_sigma_output_ui <- function(id) {
 
           bslib::nav_panel("Normalit\u00E0",
             h4("Test per la verifica della normalit\u00E0 (Shapiro-Wilk)"),
-            tags$div(htmlOutput(ns("shapirotest"))),
+            result_text(ns("shapirotest")),
             hr(),
             h4("Test per identificare possibili outliers (GESD)"),
-            tags$div(htmlOutput(ns("outliers")))
+            result_text(ns("outliers"))
           ),
           bslib::nav_panel("Varianze",
             h4("Test per il rapporto tra varianza sperimentale e un valore noto (\u03C7\u00B2-test)"),
-            tags$div(htmlOutput(ns("chitest")))
+            result_text(ns("chitest"))
           )
         )
       )
@@ -366,7 +366,7 @@ mod_compare034_1sample_sigma_server <- function(id, r) {
     problem <- reactive({
       req(input_data())
 
-      test_problem(input_data())
+      test_problem(input_data(), minval = min_values("1sample_sigma"))
     })
 
     # flag for preventing incomplete results from being saved

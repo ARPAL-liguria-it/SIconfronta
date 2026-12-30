@@ -141,14 +141,14 @@ mod_compare033_1sample_mu_output_ui <- function(id) {
 
           bslib::nav_panel("Normalit\u00E0",
             h4("Test per la verifica della normalit\u00E0 (Shapiro-Wilk)"),
-            tags$div(htmlOutput(ns("shapirotest"))),
+            result_text(ns("shapirotest")),
             hr(),
             h4("Test per identificare possibili outliers (GESD)"),
-            tags$div(htmlOutput(ns("outliers")))
+            result_text(ns("outliers"))
           ),
           bslib::nav_panel("Medie",
             h4("Test per la differenza tra medie (t-test)"),
-            tags$div(htmlOutput(ns("ttest")))
+            result_text(ns("ttest"))
           )
         )
       )
@@ -370,7 +370,7 @@ mod_compare033_1sample_mu_server <- function(id, r) {
     problem <- reactive({
       req(input_data())
 
-      test_problem(input_data())
+      test_problem(input_data(), minval = min_values("1sample_mu"))
     })
 
     # flag for preventing incomplete results from being saved
