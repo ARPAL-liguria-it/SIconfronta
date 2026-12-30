@@ -96,8 +96,8 @@ testServer(mod_loadfile02_server,
              expect_equal(dataok(), TRUE)
              # isloaded is dataloaded
              expect_equal(isloaded(), "dataloaded")
-             # is2values is not_2values
-             expect_equal(is2values(), "not_2values")
+             # isunc is without_unc
+             expect_equal(isunc(), "without_unc")
              # parlist is yields
              expect_equal(parlist(), factor("yield"))
 
@@ -197,8 +197,8 @@ testServer(mod_loadfile02_server,
              expect_equal(dataok(), TRUE)
              # isloaded is dataloaded
              expect_equal(isloaded(), "dataloaded")
-             # is2values is not_2values
-             expect_equal(is2values(), "not_2values")
+             # isunc is without_unc
+             expect_equal(isunc(), "without_unc")
              # parlist is yields
              expect_equal(parlist(), factor(c("yield", "load"), levels = c("yield", "load")))
 
@@ -303,8 +303,8 @@ testServer(mod_loadfile02_server,
              expect_equal(dataok(), TRUE)
              # isloaded is dataloaded
              expect_equal(isloaded(), "dataloaded")
-             # is2values is 2values
-             expect_equal(is2values(), "2values")
+             # isunc is 2values
+             expect_equal(isunc(), "with_unc")
              # parlist is yields
              expect_equal(parlist(), factor(c("L03", "L12")))
 

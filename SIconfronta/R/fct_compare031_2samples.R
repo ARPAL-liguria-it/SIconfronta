@@ -483,11 +483,13 @@ boxplot_2samples <- function(data,
            ifelse(udm != "", paste0(" (", udm, ")"), ""))
 
 
+  datanoutlier <- data[data$outlier == FALSE, ]
+
   plotly::plot_ly(source = "boxplot") |>
     plotly::add_boxplot(
-      data = data[data$outlier == FALSE, ],
-      y = ~ response,
-      x = ~ group |> droplevels(),
+      data = datanoutlier,
+      y = datanoutlier$response,
+      x = datanoutlier$group |> droplevels(),
       name = "boxplot",
       type = "box",
       boxmean = TRUE,
@@ -498,15 +500,15 @@ boxplot_2samples <- function(data,
     ) |>
     plotly::add_markers(
       data = data,
-      y = ~ response,
-      x = ~ group |> droplevels(),
+      y = data$response,
+      x = data$group |> droplevels(),
       name = "valori",
       marker = list(
         color = I(cols),
         colors = I(cols),
         size = 10
       ),
-      key = ~ key,
+      key = data$key,
       hoverinfo = "y",
       hovertemplate = paste('%{y:.3s}', udm)
     ) |>
@@ -584,7 +586,7 @@ ggboxplot_2samples <- function(data,
     ggplot2::scale_color_manual(values = cols,
                                 breaks = c("s\u00EC", "no"),
                                 labels = c("rimosso", "non rimosso"),
-                                name = ggplot2::element_blank(),
+                                name = NULL,
                                 drop = FALSE) +
     ggplot2::theme_bw() +
     ggplot2::theme(legend.position = "top")

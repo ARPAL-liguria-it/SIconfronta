@@ -1,3 +1,14 @@
+# SIconfronta 1.4.0
+
+* Values expressed by very small numbers, with a range lower than 1e-10, are no
+  longer reported as equal to each other (defect of v1.3.0).
+* The panels of the first page have different ids.
+* Functions shared with SIprecisa are in files that are the same in the two
+  packages (`R/utils_common.R` and `R/fct_loadfile02.R`).
+* The minimum number of values is defined in one place only, its value is unchanged.
+* R 4.6.2 and packages from CRAN as of 2026-12-29, the same versions used by
+  SIprecisa. Calculations and verdicts are unchanged.
+
 # SIconfronta 1.3.0
 
 * The pdf report is created with Quarto and Typst: LaTeX is no longer required.

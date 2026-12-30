@@ -90,10 +90,10 @@ mod_loadfile02_ui <- function(id) {
       bslib::navset_hidden(
         id = ns("ext_unc"),
 
-        bslib::nav_panel("not_2values"),
+        bslib::nav_panel("without_unc"),
 
         bslib::nav_panel(
-          "2values",
+          "with_unc",
           selectizeInput(
             ns("uncertaintyvar"),
             label = "Incertezza estesa",
@@ -199,11 +199,11 @@ mod_loadfile02_server <- function(id, r) {
 
       switch(
         r$aim01$aim,
-        "2samples" = includeMarkdown(system.file("rmd", "help_loadfile02_2samples.Rmd", package = "SIconfronta")),
-        "2samples_par" = includeMarkdown(system.file("rmd", "help_loadfile02_2samples_par.Rmd", package = "SIconfronta")),
-        "1sample_mu" = includeMarkdown(system.file("rmd", "help_loadfile02_1sample_mu.Rmd", package = "SIconfronta")),
-        "1sample_sigma" = includeMarkdown(system.file("rmd", "help_loadfile02_1sample_sigma.Rmd", package = "SIconfronta")),
-        "2values_unc" = includeMarkdown(system.file("rmd", "help_loadfile02_2values_unc.Rmd", package = "SIconfronta"))
+        "2samples" = includeMarkdown(app_sys("rmd", "help_loadfile02_2samples.Rmd")),
+        "2samples_par" = includeMarkdown(app_sys("rmd", "help_loadfile02_2samples_par.Rmd")),
+        "1sample_mu" = includeMarkdown(app_sys("rmd", "help_loadfile02_1sample_mu.Rmd")),
+        "1sample_sigma" = includeMarkdown(app_sys("rmd", "help_loadfile02_1sample_sigma.Rmd")),
+        "2values_unc" = includeMarkdown(app_sys("rmd", "help_loadfile02_2values_unc.Rmd"))
       )
     })
 
@@ -270,14 +270,7 @@ mod_loadfile02_server <- function(id, r) {
     reqminvalues <- reactive({
       req(is_length_aim_one())
 
-      switch(
-        r$aim01$aim,
-        "2samples" = 5,
-        "2samples_par" = 5,
-        "1sample_mu" = 5,
-        "1sample_sigma" = 5,
-        "2values_unc" = 1
-      )
+      min_values(r$aim01$aim)
     })
 
     ## required maximum number of values
@@ -476,11 +469,11 @@ mod_loadfile02_server <- function(id, r) {
     })
 
     ## trigger for the ext_unc tabsetPanel
-    is2values <- reactive({
+    isunc <- reactive({
       req(is_length_aim_one())
 
       ifelse(isTRUE(dataok()),
-             ifelse(r$aim01$aim == "2values_unc", "2values", "not_2values"),
+             ifelse(r$aim01$aim == "2values_unc", "with_unc", "without_unc"),
              "")
     })
 
@@ -491,9 +484,9 @@ mod_loadfile02_server <- function(id, r) {
     })
 
     ## updating ext_unc tabsetPanel depending on the option selected
-    observeEvent(is2values(), {
+    observeEvent(isunc(), {
 
-      updateTabsetPanel(inputId = "ext_unc", selected = is2values() |> unname())
+      updateTabsetPanel(inputId = "ext_unc", selected = isunc() |> unname())
     })
 
     ## updating next tabsetPanel depending on the option selected
@@ -549,7 +542,7 @@ mod_loadfile02_server <- function(id, r) {
 
     ## update input for uncertainty variable
     observeEvent(input$responsevar, {
-      req(is2values() == "2values")
+      req(isunc() == "with_unc")
 
       freezeReactiveValue(input, "uncertaintyvar")
       updateSelectizeInput(session,

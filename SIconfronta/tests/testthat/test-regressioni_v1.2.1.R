@@ -314,7 +314,8 @@ test_that("D11: identical values are reported and can't be saved", {
       })
     )
   }
-  expect_match(test_problem(data.frame(response = rep(5, 5), group = "a", outlier = FALSE)),
+  expect_match(test_problem(data.frame(response = rep(5, 5), group = "a", outlier = FALSE),
+                            minval = 5L),
                "tutti uguali")
 })
 

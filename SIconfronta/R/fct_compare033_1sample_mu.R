@@ -216,11 +216,13 @@ boxplot_1sample_mu <- function(data,
   }
 
 
+  datanoutlier <- data[data$outlier == FALSE, ]
+
   plotly::plot_ly(source = "boxplot") |>
     plotly::add_boxplot(
-      data = data[data$outlier == FALSE, ],
-      y = ~ response,
-      x = ~ group,
+      data = datanoutlier,
+      y = datanoutlier$response,
+      x = datanoutlier$group,
       name = "boxplot",
       type = "box",
       boxmean = TRUE,
@@ -231,15 +233,15 @@ boxplot_1sample_mu <- function(data,
     ) |>
     plotly::add_markers(
       data = data,
-      y = ~ response,
-      x = ~ group,
+      y = data$response,
+      x = data$group,
       name = "valori",
       marker = list(
         color = I(cols),
         colors = I(cols),
         size = 10
       ),
-      key = ~ key,
+      key = data$key,
       hoverinfo = "y",
       hovertemplate = paste('%{y:.3s}', udm)
     ) |>
@@ -335,7 +337,7 @@ ggboxplot_1sample_mu <- function(data,
     ggplot2::scale_colour_manual(values = cols,
                                  breaks = c("s\u00EC", "no"),
                                  labels = c("rimosso", "non rimosso"),
-                                 name = ggplot2::element_blank(),
+                                 name = NULL,
                                  drop = FALSE) +
     ggplot2::theme_bw() +
     ggplot2::theme(legend.position = "top")

@@ -47,7 +47,7 @@ test_that("Calculations are correct for En-test when a difference is expected", 
 
 test_that("ggboxplot_2values_unc", {
   expect_true(ggboxplot_2values_unc(yeseffectdata, "mygroup", "myvalue", "myuncertainty", "ug/L") |>
-                ggplot2::is.ggplot())
+                inherits("ggplot"))
   expect_equal(ggboxplot_2values_unc(yeseffectdata, "mygroup", "myvalue", "myuncertainty", "ug/L")$labels$x, "mygroup")
   expect_equal(ggboxplot_2values_unc(yeseffectdata, "mygroup", "myvalue", "myuncertainty", "ug/L")$labels$y, "myvalue (ug/L)")
 })

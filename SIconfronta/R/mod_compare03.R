@@ -178,8 +178,6 @@ mod_compare03_server <- function(id, r) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
 
-    r$compare03 <- reactiveValues()
-
     # updating the UI ----
     # updating the controls in the sidebar
     observeEvent(r$aim01$aim, {
@@ -199,6 +197,8 @@ mod_compare03_server <- function(id, r) {
       req(levels(r$loadfile02$parlist) != 0)
 
       parchoices <- c("", levels(r$loadfile02$parlist))
+
+      freezeReactiveValue(input, "parameter")
       updateSelectizeInput(session,
                            "parameter",
                            selected = "",

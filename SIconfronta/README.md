@@ -2,7 +2,7 @@
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/ARPAL-liguria-it/SIconfronta/actions/workflows/check-standard.yaml/badge.svg)](https://github.com/ARPAL-liguria-it/SIconfronta/actions/workflows/check-standard.yaml)
+[![R-CMD-check](https://github.com/ARPAL-liguria-it/SIconfronta/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ARPAL-liguria-it/SIconfronta/actions/workflows/R-CMD-check.yaml)
 [![test-coverage](https://github.com/ARPAL-liguria-it/SIconfronta/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/ARPAL-liguria-it/SIconfronta/actions/workflows/test-coverage.yaml)
 [![codecov](https://codecov.io/gh/andreabz/SIconfronta/branch/master/graph/badge.svg?token=XLFI6Z4IBG)](https://codecov.io/gh/andreabz/SIconfronta)
 <!-- badges: end -->
