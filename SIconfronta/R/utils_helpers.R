@@ -16,44 +16,15 @@ signiftodigits <- function(value,
   stopifnot(is.numeric(value),
             all.equal(signif, as.integer(signif)))
 
-  if (is.infinite(value)){
-    0
-  } else {
+  # the number is rounded first, as rounding can add an integer digit:
+  # 9.996 with 3 significant figures is 10.0
+  magnitude <- floor(log10(abs(signif(value, signif))))
 
-  # the number is converted to text with the desired significant figures
-  sprintf_txt <- paste0("%#.", signif, "g")
-  value_text <- sprintf(sprintf_txt, value)
+  # zero has no order of magnitude, it is formatted as a one digit number
+  magnitude <- ifelse(value == 0, 0, magnitude)
 
-  # splitting integers from decimals
-  value_digits <- strsplit(value_text, "\\.")
-  value_digits[[1]][[1]] <- gsub("-", "" , value_digits[[1]][[1]])
-
-  # counting the integers
-  integers <- value_digits[[1]][[1]]
-  value_integers <- nchar(integers)
-
-  # if the integers are not enough for the requested significant figures,
-  # or the data has been expressed in scientific notation, the number of decimals
-  # is 0, otherwise, the decimals are counted.
-  if(value_integers < signif) {
-  # counting the decimals
-  decimals <- ifelse(length(value_digits[[1]]) == 1,
-                     paste0(rep("0", signif - value_integers), collapse = ""),
-                     value_digits[[1]][[2]])
-  value_decimals <- nchar(decimals)
-
-  # checking if the number is scientific notation
-  is_scientific <- "e" %in% strsplit(decimals, "")[[1]]
-
-  ndigits <- ifelse(is_scientific, 0, value_decimals)
-  ndigits
-
-  } else {
-
-    ndigits <- 0
-    ndigits
-    }
-  }
+  # no decimals are required for not finite or missing values
+  ifelse(is.finite(value), pmax(0, signif - 1 - magnitude), 0)
 }
 
 #' Formatting a number with a given number of significant figures
@@ -250,39 +221,70 @@ help_accordion <- function(todotitle,
 
 }
 
-#' Latest Github tag release and publishing date
+#' Version of the installed package
 #'
-#' @description The function returns a string with the latest Github tag release
-#' and publishing date.
+#' @description The function returns the version of the package that is actually
+#' running. Neither the internet connection nor external services are required.
 #'
-#' @param owner a character value with the owner of the repository.
-#' @param repo a character value with name of the repository.
-#' @param tag a character value with the tag of the release. Default is "latest".
-#'
-#' @return a {string} in italian language.
+#' @return a character value, such as "v1.2.1".
 #'
 #' @noRd
-#' @importFrom gh gh
-get_gh_version <- function(owner,
-                           repo,
-                           tag = "latest"){
+#' @importFrom utils packageVersion
+app_version <- function() {
+  paste0("v", utils::packageVersion("SIconfronta"))
+}
 
-  stopifnot(
-    is.character(owner),
-    is.character(repo),
-    is.character(tag)
-  )
+#' Position of the highest and of the lowest value
+#'
+#' @description With equal values, \code{which.max} and \code{which.min} return
+#'  the same position and a group would be compared with itself. This function
+#'  always returns two different positions.
+#'
+#' @param x a numeric vector with at least two values.
+#'
+#' @return a named vector of integers, being \code{max} and \code{min} the
+#'  positions of the highest and lowest value, respectively.
+#'
+#' @noRd
+extremes <- function(x) {
+  positions <- order(x, decreasing = TRUE)
 
-  mytag <- ifelse(tag != "latest", paste0("tags/", tag), tag)
+  c(max = positions[1], min = positions[length(positions)])
+}
 
-  info <- gh::gh("GET /repos/{owner}/{repo}/releases/{tag}",
-                 owner = owner,
-                 repo = repo,
-                 tag = mytag)
+#' Reason why the statistical tests can't be performed
+#'
+#' @param data a \code{data.frame} with the columns \code{response},
+#'  \code{group} and \code{outlier}. The latter is TRUE for removed values.
+#' @param minval the minimum number of values for each group.
+#'
+#' @return a character value with a message for the user or \code{NULL} if the
+#'  tests can be performed. Groups whose values were all removed are considered.
+#'
+#' @noRd
+test_problem <- function(data, minval = 5L) {
+  groups <- split(data$response[!data$outlier],
+                  droplevels(as.factor(data$group))[!data$outlier])
 
-  paste0(info$tag_name,
-         " del ",
-         info$published_at |> as.Date())
+  # same limit used by shapiro.test
+  is_constant <- function(x) diff(range(x)) < max(1e-10, 1e-13 * max(abs(x)))
 
+  if (any(lengths(groups) < minval)) {
+    sprintf("Servono almeno %s valori per poter eseguire i test", minval)
+  } else if (any(vapply(groups, is_constant, logical(1)))) {
+    paste("I valori di almeno un gruppo sono tutti uguali:",
+          "non \u00E8 possibile eseguire i test")
+  }
+}
 
+#' Removed points of a saved analyte
+#'
+#' @param result the results stored for the analyte.
+#'
+#' @return the row indexes of the removed points or \code{NULL} if the results
+#'  have not been saved.
+#'
+#' @noRd
+removed_points <- function(result) {
+  if (isTRUE(result$saved)) which(result$data$rimosso == "s\u00EC")
 }

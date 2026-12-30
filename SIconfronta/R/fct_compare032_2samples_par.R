@@ -90,16 +90,16 @@ fct_ttest_2samples_par <- function(group1,
   colnames(mysummary) <- c("group", "n", "mean", "sd")
 
   # get the group with higher mean
-  max_mean_gr <- mysummary$group[which.max(mysummary$mean)]
-  min_mean_gr <- mysummary$group[which.min(mysummary$mean)]
+  max_mean_gr <- mysummary$group[extremes(mysummary$mean)[["max"]]]
+  min_mean_gr <- mysummary$group[extremes(mysummary$mean)[["min"]]]
 
   # get the mean, sd and n associated with the max and min means values
   max_mean_vl <- max(mysummary$mean)
   min_mean_vl <- min(mysummary$mean)
-  max_mean_sd <- mysummary$sd[which.max(mysummary$mean)]
-  min_mean_sd <- mysummary$sd[which.min(mysummary$mean)]
-  max_mean_n <- mysummary$n[which.max(mysummary$mean)]
-  min_mean_n <- mysummary$n[which.min(mysummary$mean)]
+  max_mean_sd <- mysummary$sd[extremes(mysummary$mean)[["max"]]]
+  min_mean_sd <- mysummary$sd[extremes(mysummary$mean)[["min"]]]
+  max_mean_n <- mysummary$n[extremes(mysummary$mean)[["max"]]]
+  min_mean_n <- mysummary$n[extremes(mysummary$mean)[["min"]]]
 
   # get the standard errors for the group with max and min means
   max_mean_stderr <- max_mean_sd/sqrt(max_mean_n)
@@ -249,14 +249,14 @@ fct_ftest_2samples_par <- function(group1,
   colnames(mysummary) <- c("group", "n", "sd")
 
   # get the group with higher sd
-  max_sd_gr <- mysummary$group[which.max(mysummary$sd)]
-  min_sd_gr <- mysummary$group[which.min(mysummary$sd)]
+  max_sd_gr <- mysummary$group[extremes(mysummary$sd)[["max"]]]
+  min_sd_gr <- mysummary$group[extremes(mysummary$sd)[["min"]]]
 
   # get sd and n associated with the max and min sd values
-  max_sd_val <- mysummary$sd[which.max(mysummary$sd)]
-  min_sd_val <- mysummary$sd[which.min(mysummary$sd)]
-  max_sd_n <- mysummary$n[which.max(mysummary$sd)]
-  min_sd_n <- mysummary$n[which.min(mysummary$sd)]
+  max_sd_val <- mysummary$sd[extremes(mysummary$sd)[["max"]]]
+  min_sd_val <- mysummary$sd[extremes(mysummary$sd)[["min"]]]
+  max_sd_n <- mysummary$n[extremes(mysummary$sd)[["max"]]]
+  min_sd_n <- mysummary$n[extremes(mysummary$sd)[["min"]]]
 
   # get F statitistics
   fvalue <- max_sd_val^2 / min_sd_val^2
@@ -278,7 +278,8 @@ fct_ftest_2samples_par <- function(group1,
                   Inf)
   # p value
   pvalue <- ifelse(h1 == "two.sided",
-                   stats::pf(fvalue, dof[1], dof[2], lower.tail = FALSE) + stats::pf(1/fvalue, dof[2], dof[1], lower.tail = TRUE),
+                   2 * min(stats::pf(fvalue, dof[1], dof[2], lower.tail = FALSE),
+                           stats::pf(fvalue, dof[1], dof[2])),
                    stats::pf(fvalue, dof[1], dof[2], lower.tail = FALSE))
 
   # Being clear with some text
@@ -569,7 +570,9 @@ ggboxplot_2samples_par <- function(data,
         y = !!quo_response,
         col = rimosso
       ),
-      width = 0.2
+      width = 0.2,
+      # the values must not be changed
+      height = 0
     ) +
     ggplot2::labs(x = xlabtitle,
                   y = ylabtitle) +

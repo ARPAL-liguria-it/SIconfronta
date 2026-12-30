@@ -111,9 +111,9 @@ fct_chitest_1sample_sigma <- function(data,
     c(ci, Inf) }
 
   # p value
-  side <- ifelse(data_sd > reference, FALSE, TRUE)
   pvalue <- ifelse(h1 == "two.sided",
-                   stats::pchisq(chivalue, dof, lower.tail = side)*2,
+                   2 * min(stats::pchisq(chivalue, dof),
+                           stats::pchisq(chivalue, dof, lower.tail = FALSE)),
                    stats::pchisq(chivalue, dof, lower.tail = FALSE))
 
   # Being clear with some text
@@ -206,7 +206,8 @@ boxplot_1sample_sigma <- function(data,
                  "#999999",
                  "black")
 
-  data_mean <- data$response |> mean()
+  # removed points are not considered, as in the plot of the report
+  data_mean <- data$response[data$outlier == FALSE] |> mean()
 
   ylabtitle <- paste0(response,
                       ifelse(udm != "", paste0(" (", udm, ")"), ""))
@@ -349,7 +350,9 @@ ggboxplot_1sample_sigma <- function(data,
                          ggplot2::aes(x = !!quo_group,
                                       y = !!quo_response,
                                       col = rimosso),
-                         width = 0.2) +
+                         width = 0.2,
+                         # the values must not be changed
+                         height = 0) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = data_mean + c(-2, 2) *reference),
                         linetype = 'dashed') +
     ggplot2::annotate("text",

@@ -99,9 +99,9 @@ fct_ttest_1sample_mu <- function(data,
   mymeanconfint <- c(NA, NA)
   mymeanconfint[1] <- ttest$conf.int[1] |> format_sigfig()
   mymeanconfint[2] <- ttest$conf.int[2] |> format_sigfig()
-  tvalue <- ttest$statistic |> abs() |> (\(x) sprintf("%.4f", x))()
+  tvalue <- ttest$statistic |> abs() |> unname()
   dof <- ttest$parameter
-  tcritical <- stats::qt(alpha, dof) |> (\(x) sprintf("%.4f", x))()
+  tcritical <- stats::qt(alpha, dof) |> unname()
   pvalue <- ttest$p.value |> (\(x) sprintf("%.4f", x))()
 
   # Being clear with some text
@@ -125,6 +125,7 @@ fct_ttest_1sample_mu <- function(data,
                       "greater" = sprintf("%s non \u00E8 statisticamente maggiore di %s", max_mean, min_mean)
   )
 
+  # numbers are compared before being formatted as text
   result <- ifelse(tvalue < tcritical, negative, positive)
 
   list(hypotheses = c("h0" = h0_text,
@@ -134,8 +135,8 @@ fct_ttest_1sample_mu <- function(data,
                 "uprci" = mymeanconfint[2]),
        test = c("dof" = dof |> (\(x) sprintf("%.0f", x))(),
                 "alpha" = (1 - alpha) |> (\(x) sprintf("%.3f", x))(),
-                "tsper" = unname(tvalue),
-                "ttheo" = tcritical,
+                "tsper" = tvalue |> (\(x) sprintf("%.4f", x))(),
+                "ttheo" = tcritical |> (\(x) sprintf("%.4f", x))(),
                 "pvalue" = pvalue),
        result = unname(result))
 
@@ -315,7 +316,9 @@ ggboxplot_1sample_mu <- function(data,
                          ggplot2::aes(x = !!quo_group,
                                       y = !!quo_response,
                                       col = rimosso),
-                         width = 0.2) +
+                         width = 0.2,
+                         # the values must not be changed
+                         height = 0) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = reference),
                         linetype='dashed') +
     ggplot2::annotate("text",

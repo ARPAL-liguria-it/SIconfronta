@@ -1,6 +1,6 @@
 Package: SIconfronta
 Title: SIconfronta
-Version: 1.2.0
+Version: 1.2.1
 Date: 2024-01-16
 Authors@R: person('Andrea', 'Bazzano', email = 'andrea.bazzano@arpal.liguria.it', role = c('cre', 'aut'),
                   comment = c(ORCID = "0000-0002-9353-3919"))
@@ -15,7 +15,6 @@ Imports:
     data.table,
     DT,
     ggplot2,
-    gh,
     golem (>= 0.4.1),
     markdown,
     plotly,
@@ -25,7 +24,8 @@ Imports:
     shiny (>= 1.7.5),
     shinyjs,
     stats,
-    testthat
+    testthat,
+    utils
 Encoding: UTF-8
 LazyData: true
 RoxygenNote: 7.3.1

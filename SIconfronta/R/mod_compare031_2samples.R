@@ -240,6 +240,9 @@ mod_compare031_2samples_server <- function(id, r) {
 
     # preparing the reactive dataset for outputs ----
     mydata <- reactive({
+      req(r$loadfile02$data)
+      req(r$compare03x$parameter)
+
       r$loadfile02$data[get(r$loadfile02$parvar) == r$compare03x$parameter]
     })
 
@@ -254,10 +257,22 @@ mod_compare031_2samples_server <- function(id, r) {
     # using the row index to identify outliers
     keys <- reactiveVal()
 
-    observeEvent(plotly::event_data("plotly_click", source = "boxplot"), {
-      req(plotly::event_data("plotly_click", source = "boxplot")$key)
+    # clicks are read only after the plot has been drawn, otherwise {plotly}
+    # warns about an event that is not registered yet
+    plot_drawn <- reactiveVal(FALSE)
 
-      key_new <- plotly::event_data("plotly_click", source = "boxplot")$key
+    clicked <- reactive({
+      req(plot_drawn())
+      # with this priority a second click on the same point is also considered
+      plotly::event_data("plotly_click", source = "boxplot", priority = "event")
+    })
+
+    observeEvent(clicked(), {
+      req(clicked()$key)
+      # the points of saved results can't be changed
+      req(!isTRUE(r$compare03[[r$compare03$myparameter]]$saved))
+
+      key_new <- clicked()$key
       key_old <- keys()
 
       if (key_new %in% key_old) {
@@ -268,9 +283,9 @@ mod_compare031_2samples_server <- function(id, r) {
 
     })
 
-    # reset the keys index when changing the parameter
+    # reset the keys index when changing the parameter, or restore the saved one
     observeEvent(r$compare03$myparameter, {
-      keys(NULL)
+      keys(removed_points(r$compare03[[r$compare03$myparameter]]))
     })
 
     # flag per i punti selezionati
@@ -295,16 +310,16 @@ mod_compare031_2samples_server <- function(id, r) {
       input_data()[input_data()$outlier == FALSE,]
     })
 
-    # min number of values for the two groups
-    minval <- reactive({
-      req(!is.null(selected_data()))
+    # reason why the tests can't be performed, NULL if there are no problems
+    problem <- reactive({
+      req(input_data())
 
-      sapply(droplevels(selected_data()$group) |> levels(),
-                 function(x) {
-                   selected_data()[selected_data()$group == x, ] |>
-                     nrow()
-                   }) |>
-        min()
+      test_problem(input_data())
+    })
+
+    # flag for preventing incomplete results from being saved
+    observe({
+      r$compare03x$sufficient <- is.null(problem())
     })
 
 
@@ -322,6 +337,9 @@ mod_compare031_2samples_server <- function(id, r) {
     })
 
     output$boxplot <- plotly::renderPlotly({
+      # from now on, the clicks on the plot can be read
+      plot_drawn(TRUE)
+
       # if results have been saved, restore the boxplot
       if(r$compare03[[r$compare03$myparameter]]$saved |> isTRUE()){
 
@@ -382,6 +400,7 @@ mod_compare031_2samples_server <- function(id, r) {
 
     shapirotest_list <- reactive({
       req(lvl())
+      req(is.null(problem()))
       # don't update the list if results have been already saved
       req(r$compare03[[r$compare03$myparameter]]$saved |> isFALSE() ||
             r$compare03[[r$compare03$myparameter]]$saved |> is.null())
@@ -405,8 +424,7 @@ mod_compare031_2samples_server <- function(id, r) {
 
     output$shapirotest <- renderText({
       validate(
-        need(minval() >= 5,
-             message = "Servono almeno 5 valori per poter eseguire i test")
+        need(is.null(problem()), problem())
       )
       # if results have been saved, restore the normality test results
       if (r$compare03[[r$compare03$myparameter]]$saved |> isTRUE()) {
@@ -426,7 +444,7 @@ mod_compare031_2samples_server <- function(id, r) {
 
     outtest_list <- reactive({
       req(selected_data())
-      req(minval() >= 5)
+      req(is.null(problem()))
       # don't update the list if results have been already saved
       req(r$compare03[[r$compare03$myparameter]]$saved |> isFALSE() ||
             r$compare03[[r$compare03$myparameter]]$saved |> is.null())
@@ -452,8 +470,7 @@ mod_compare031_2samples_server <- function(id, r) {
 
     output$outliers <- renderText({
       validate(
-        need(minval() >= 5,
-             message = "Servono almeno 5 valori per poter eseguire i test")
+        need(is.null(problem()), problem())
       )
       # if results have been saved, restore the outliers test results
       if (r$compare03[[r$compare03$myparameter]]$saved |> isTRUE()) {
@@ -480,6 +497,7 @@ mod_compare031_2samples_server <- function(id, r) {
     #### results for the t-test ----
     ttest_list <- reactive({
       req(selected_data())
+      req(is.null(problem()))
       req(r$compare03x$significance)
       req(r$compare03x$alternative)
       # don't update if results have been saved
@@ -531,8 +549,7 @@ mod_compare031_2samples_server <- function(id, r) {
 
     output$ttest <- renderText({
       validate(
-        need(minval() >= 5,
-             message = "Servono almeno 5 valori per poter eseguire i test")
+        need(is.null(problem()), problem())
       )
       # if results have been saved, restore the t-test results
       if (r$compare03[[r$compare03$myparameter]]$saved |> isTRUE()) {
@@ -550,6 +567,7 @@ mod_compare031_2samples_server <- function(id, r) {
     #### results for the F-test ----
     ftest_list <- reactive({
       req(selected_data())
+      req(is.null(problem()))
       req(r$compare03x$significance)
       req(r$compare03x$alternative)
       # don't update if results have been saved
@@ -600,8 +618,7 @@ mod_compare031_2samples_server <- function(id, r) {
 
     output$ftest <- renderText({
       validate(
-        need(minval() >= 5,
-             message = "Servono almeno 5 valori per poter eseguire i test")
+        need(is.null(problem()), problem())
       )
       # if results have been saved, restore the F-test results
       if (r$compare03[[r$compare03$myparameter]]$saved |> isTRUE()) {

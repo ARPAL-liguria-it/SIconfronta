@@ -52,8 +52,8 @@ fct_entest_2values_unc <- function(data,
     group %in% colnames(data)
   )
 
-  data_max <- data[which.max(data[[response]]),]
-  data_min <- data[which.min(data[[response]]),]
+  data_max <- data[extremes(data[[response]])[["max"]],]
+  data_min <- data[extremes(data[[response]])[["min"]],]
 
   max_val_lbl <- data_max[[group]]
   min_val_lbl <- data_min[[group]]
@@ -125,8 +125,8 @@ boxplot_2values_unc <- function(data,
 
   ylabtitle <- paste0(response, ifelse(udm != "", paste0(" (", udm, ")"), ""))
 
-  data_max <- data[which.max(data$response),]
-  data_min <- data[which.min(data$response),]
+  data_max <- data[extremes(data$response)[["max"]],]
+  data_min <- data[extremes(data$response)[["min"]],]
 
   max_val_lbl <- data_max$group
   min_val_lbl <- data_min$group
@@ -212,8 +212,8 @@ ggboxplot_2values_unc <- function(data,
   xlabtitle <- group
   ylabtitle <- paste0(response, ifelse(udm != "", paste0(" (", udm, ")"), ""))
 
-  data_max <- data[which.max(data[[response]]),]
-  data_min <- data[which.min(data[[response]]),]
+  data_max <- data[extremes(data[[response]])[["max"]],]
+  data_min <- data[extremes(data[[response]])[["min"]],]
 
   max_val_lbl <- data_max[[group]]
   min_val_lbl <- data_min[[group]]

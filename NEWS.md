@@ -1,3 +1,37 @@
+# SIconfronta 1.2.1
+
+Calculation fixes: previously issued reports may be affected.
+
+* The t-test verdict was obtained by comparing strings: a significant difference
+  could be reported as not significant when the experimental t was 10 or higher
+  (two samples, and one sample against a reference value).
+* The F-test verdict is based on the exact p-value instead of the rounded one.
+* Two-sided p-values can no longer be greater than 1.
+* Two groups with the same mean, standard deviation or value are no longer
+  reported as a group compared with itself.
+* Values lower than 0.0001 are no longer shown as 0.
+* The points of the report plots are drawn at their value: they were also moved
+  along the vertical axis by a random amount.
+* The choice of the hypotheses and the significance level are unchanged.
+
+Data import fixes:
+
+* csv files with empty cells are rejected, showing the row and the column.
+* csv files that can only be read in part are rejected: rows following an empty
+  or malformed line were silently discarded.
+* The columns for analytes, groups, responses and uncertainties must be different
+  and the uncertainties can't be negative.
+
+Traceability fixes:
+
+* Results can't be saved when values are fewer than the required minimum or all
+  equal, and stored results are never partially updated.
+* Removed points are restored when going back to a saved analyte, and a second
+  click on the same point is no longer ignored.
+* Analytes selected but not saved no longer stop the report or shift the captions.
+* The reported version is the installed one instead of the latest GitHub release.
+  The gh package and the internet connection are no longer required.
+
 # SIconfronta 1.2.0
 
 Dockerfile added for docker and shinyproxy deployment.
@@ -10,6 +44,11 @@ Dockerfile added for docker and shinyproxy deployment.
 # SIconfronta 1.1.1
 
 * bug fixed in outlier tests.
+
+# SIconfronta 1.1.0
+
+* reports in Word format;
+* csv files with semicolon as field separator and comma as decimal mark.
 
 # SIconfronta 1.0.0
 

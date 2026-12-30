@@ -228,12 +228,23 @@ mod_loadfile02_server <- function(id, r) {
     })
 
     # data are imported as a data.table with fread
-    datafile <- reactive({
-      csvimport(userFile()$datapath)
+    imported <- reactive({
+      csvimport_checked(userFile()$datapath)
     })
+
+    datafile <- reactive(imported()$data)
 
 
     # validating the data ----
+    ## the file must be completely read and without empty cells
+    cellsok <- reactive({
+      validate(
+        need(is.null(imported()$problem), imported()$problem)
+      )
+
+      TRUE
+    })
+
     ## required number of numerical columns
     reqsumnum <- reactive({
       req(is_length_aim_one())
@@ -349,6 +360,11 @@ mod_loadfile02_server <- function(id, r) {
     ### checking how many grouping levels are in the dataset
     groupok <- reactive({
       validate(
+        need(input$parvar != input$groupvar,
+             message = "Gli analiti e il gruppo devono essere in due colonne diverse.")
+      )
+
+      validate(
         need(maxgroup() == reqsumgroup(),
              message = sprintf(
                "Hai fornito un dataset con un massimo di %s grupp%s ma ne %s.",
@@ -417,7 +433,37 @@ mod_loadfile02_server <- function(id, r) {
 
     ## checking that is all fine
     dataok <- reactive({
-      charok() & numok() & groupok() & valuesok()
+      cellsok() & charok() & numok() & groupok() & valuesok()
+    })
+
+    ## checking the column with the uncertainties, if required
+    uncok <- reactive({
+      req(is_length_aim_one())
+
+      if (r$aim01$aim == "2values_unc") {
+        req(input$uncertaintyvar)
+
+        validate(
+          need(input$uncertaintyvar != input$responsevar,
+               message = "Le risposte e l'incertezza estesa devono essere in due colonne diverse.")
+        )
+
+        uncertainty <- datafile()[[input$uncertaintyvar]]
+        # without uncertainties the E number can't be calculated
+        maxunc <- tapply(uncertainty, as.character(datafile()[[input$parvar]]), max)
+
+        validate(
+          need(all(uncertainty >= 0),
+               message = "Hai fornito valori di incertezza estesa negativi."),
+          need(all(maxunc > 0),
+               message = sprintf(
+                 "Per ogni analita serve almeno un valore di incertezza estesa maggiore di zero: controlla %s.",
+                 paste(names(maxunc)[maxunc <= 0], collapse = ", ")
+               ))
+        )
+      }
+
+      TRUE
     })
 
 
@@ -508,7 +554,8 @@ mod_loadfile02_server <- function(id, r) {
       freezeReactiveValue(input, "uncertaintyvar")
       updateSelectizeInput(session,
                            "uncertaintyvar",
-                           selected = numcol()[2],
+                           # a different column from the one of the responses
+                           selected = setdiff(numcol(), input$responsevar)[1],
                            choices = numcol())
     })
 
@@ -523,6 +570,8 @@ mod_loadfile02_server <- function(id, r) {
     ## show the uploaded data into a table
     output$datatable <- DT::renderDT({
       req(isTRUE(dataok()))
+      # the message is shown only after a column has been selected
+      if (!is.null(input$uncertaintyvar)) uncok()
 
       DT::datatable(
       datafile(),
@@ -548,6 +597,10 @@ mod_loadfile02_server <- function(id, r) {
     r$loadfile02 <- shiny::reactiveValues()
 
     observeEvent(input$nextbtn, {
+      # it is not possible to go on with wrong data
+      req(isTRUE(dataok()))
+      req(isTRUE(uncok()))
+
       showModal(
         modalDialog(
           title = "Non potrai tornare indietro",
@@ -564,6 +617,7 @@ mod_loadfile02_server <- function(id, r) {
 
     observeEvent(input$yesbtn, {
       req(isTRUE(dataok()))
+      req(isTRUE(uncok()))
 
       removeModal()
 
