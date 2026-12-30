@@ -161,7 +161,7 @@ test_that("ggboxplot_2samples_par works well", {
                         b = c(test_amean, test_asd, test_an))
 
   expect_true(ggboxplot_2samples_par(testdata, "fertilizer", "pounds", "ug/L", "b", testsum) |>
-                ggplot2::is.ggplot())
+                inherits("ggplot"))
   expect_equal(ggboxplot_2samples_par(testdata, "fertilizer", "pounds", "ug/L", "b", testsum)$labels$x, "fertilizer")
   expect_equal(ggboxplot_2samples_par(testdata, "fertilizer", "pounds", "ug/L", "b", testsum)$labels$y, "pounds (ug/L)")
 })

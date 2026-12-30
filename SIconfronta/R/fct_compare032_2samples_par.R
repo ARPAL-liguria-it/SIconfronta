@@ -411,13 +411,13 @@ boxplot_2samples_par <- function(data,
   plotly::plot_ly(source = "boxplot") |>
     plotly::add_boxplot(
       data = mybox,
-      x = ~ group_fct,
-      lowerfence = ~ lowerfence,
-      q1 = ~ q1,
-      median = ~ median,
-      mean = ~ mean,
-      q3 = ~ q3,
-      upperfence = ~ upperfence,
+      x = mybox$group_fct,
+      lowerfence = mybox$lowerfence,
+      q1 = mybox$q1,
+      median = mybox$median,
+      mean = mybox$mean,
+      q3 = mybox$q3,
+      upperfence = mybox$upperfence,
       name = "boxplot",
       type = "box",
       boxmean = TRUE,
@@ -428,15 +428,15 @@ boxplot_2samples_par <- function(data,
     ) |>
     plotly::add_markers(
       data = data,
-      y = ~ response,
-      x = ~ group,
+      y = data$response,
+      x = data$group,
       name = "valori",
       marker = list(
         color = I(cols),
         colors = I(cols),
         size = 10
       ),
-      key = ~ key,
+      key = data$key,
       hoverinfo = "y",
       hovertemplate = paste('%{y:.3s}', udm)
     ) |>
@@ -582,7 +582,7 @@ ggboxplot_2samples_par <- function(data,
       values = cols,
       breaks = c("s\u00EC", "no"),
       labels = c("rimosso", "non rimosso"),
-      name = ggplot2::element_blank(),
+      name = NULL,
       drop = FALSE
     ) +
     ggplot2::theme_bw() +

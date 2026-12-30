@@ -65,6 +65,7 @@ mod_aim01_ui <- function(id) {
 
       bslib::nav_panel("2samples",
                        help_accordion(
+                         id = "help_2samples",
                          todotitle = "Cosa ti serve",
                          tipstitle = "Suggerimento",
                          togettitle = "Cosa otterrai",
@@ -76,6 +77,7 @@ mod_aim01_ui <- function(id) {
 
       bslib::nav_panel("2samples_par",
                        help_accordion(
+                         id = "help_2samples_par",
                          todotitle = "Cosa ti serve",
                          tipstitle = "Suggerimento",
                          togettitle = "Cosa otterrai",
@@ -88,6 +90,7 @@ mod_aim01_ui <- function(id) {
       bslib::nav_panel("1sample_mu",
                        withMathJax(
                          help_accordion(
+                           id = "help_1sample_mu",
                            todotitle = "Cosa ti serve",
                            tipstitle = "Suggerimento",
                            togettitle = "Cosa otterrai",
@@ -100,6 +103,7 @@ mod_aim01_ui <- function(id) {
       bslib::nav_panel("1sample_sigma",
                        withMathJax(
                          help_accordion(
+                           id = "help_1sample_sigma",
                            todotitle = "Cosa ti serve",
                            tipstitle = "Suggerimento",
                            togettitle = "Cosa otterrai",
@@ -112,6 +116,7 @@ mod_aim01_ui <- function(id) {
       bslib::nav_panel("2values_unc",
                        withMathJax(
                          help_accordion(
+                           id = "help_2values_unc",
                            todotitle = "Cosa ti serve",
                            tipstitle = "Suggerimento",
                            togettitle = "Cosa otterrai",

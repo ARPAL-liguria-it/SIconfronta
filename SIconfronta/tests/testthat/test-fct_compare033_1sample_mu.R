@@ -52,7 +52,7 @@ test_that("ggboxplot_1sample_mu works well", {
   testdata$rimosso <- c(rep("no", 3), "sì", "no")
 
   expect_true(ggboxplot_1sample_mu(testdata, "fertilizer", "pounds", "law", 30, "ug/L") |>
-                ggplot2::is.ggplot())
+                inherits("ggplot"))
   expect_equal(ggboxplot_1sample_mu(testdata, "fertilizer", "pounds", "law", 30, "ug/L")$labels$x, "fertilizer")
   expect_equal(ggboxplot_1sample_mu(testdata, "fertilizer", "pounds", "law", 30, "ug/L")$labels$y, "pounds (ug/L)")
 })

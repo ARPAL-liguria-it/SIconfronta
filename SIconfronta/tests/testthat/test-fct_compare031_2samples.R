@@ -313,7 +313,7 @@ test_that("ggboxplot_2samples works well", {
   testdata <- tomato_yields
   testdata$rimosso <- c(rep("no", 8), "sì", "no", "no")
 
-  expect_true(ggboxplot_2samples(testdata, "fertilizer", "pounds", "ug/L") |> ggplot2::is.ggplot())
+  expect_true(ggboxplot_2samples(testdata, "fertilizer", "pounds", "ug/L") |> inherits("ggplot"))
   expect_equal(ggboxplot_2samples(testdata, "fertilizer", "pounds", "ug/L")$labels$x, "fertilizer")
   expect_equal(ggboxplot_2samples(testdata, "fertilizer", "pounds", "ug/L")$labels$y, "pounds (ug/L)")
 })

@@ -144,11 +144,11 @@ boxplot_2values_unc <- function(data,
   plotly::plot_ly(source = "en") |>
     plotly::add_markers(
       data = mydf,
-      y = ~ value,
-      x = ~ label,
-      error_y = ~ list(symmetric = FALSE,
-                       arrayminus = min_error,
-                       array = max_error),
+      y = mydf$value,
+      x = mydf$label,
+      error_y = list(symmetric = FALSE,
+                     arrayminus = mydf$min_error,
+                     array = mydf$max_error),
       marker = list(
         size = 30,
         symbol = "square"

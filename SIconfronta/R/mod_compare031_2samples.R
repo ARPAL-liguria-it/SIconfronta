@@ -113,18 +113,18 @@ mod_compare031_2samples_output_ui <- function(id) {
 
           bslib::nav_panel("Normalit\u00E0",
             h4("Test per la verifica della normalit\u00E0 (Shapiro-Wilk)"),
-            tags$div(htmlOutput(ns("shapirotest"))),
+            result_text(ns("shapirotest")),
             hr(),
             h4("Test per identificare possibili outliers (GESD)"),
-            tags$div(htmlOutput(ns("outliers")))
+            result_text(ns("outliers"))
           ),
           bslib::nav_panel("Medie",
             h4("Test per la differenza tra medie (t-test, Welch)"),
-            tags$div(htmlOutput(ns("ttest")))
+            result_text(ns("ttest"))
           ),
           bslib::nav_panel("Varianze",
             h4("Test per il rapporto tra varianze (Fisher)"),
-            tags$div(htmlOutput(ns("ftest")))
+            result_text(ns("ftest"))
           )
         )
       )
@@ -314,7 +314,7 @@ mod_compare031_2samples_server <- function(id, r) {
     problem <- reactive({
       req(input_data())
 
-      test_problem(input_data())
+      test_problem(input_data(), minval = min_values("2samples"))
     })
 
     # flag for preventing incomplete results from being saved
