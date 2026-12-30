@@ -6,12 +6,11 @@
 \alias{SIconfronta-package}
 \title{SIconfronta: SIconfronta}
 \description{
-SIconfronta provides a Shiny application for comparing means and variances for one or two indipendent samples.
+A shiny app for comparing means and variances of one or two independent samples in analytical chemistry.
 }
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://ARPAL-liguria-it.github.io/SIconfronta/}
   \item \url{https://github.com/ARPAL-liguria-it/SIconfronta}
   \item Report bugs at \url{https://github.com/ARPAL-liguria-it/SIconfronta/issues}
 }
@@ -19,6 +18,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Andrea Bazzano \email{andrea.bazzano@arpal.liguria.it} (\href{https://orcid.org/0000-0002-9353-3919}{ORCID})
+
+Authors:
+\itemize{
+  \item Andrea Bazzano \email{andrea.bazzano@arpal.liguria.it} (\href{https://orcid.org/0000-0002-9353-3919}{ORCID})
+}
 
 }
 \keyword{internal}
