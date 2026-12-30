@@ -113,18 +113,18 @@ mod_compare031_2samples_output_ui <- function(id) {
 
           bslib::nav_panel("Normalit\u00E0",
             h4("Test per la verifica della normalit\u00E0 (Shapiro-Wilk)"),
-            htmlOutput(ns("shapirotest")),
+            tags$div(htmlOutput(ns("shapirotest"))),
             hr(),
             h4("Test per identificare possibili outliers (GESD)"),
-            htmlOutput(ns("outliers"))
+            tags$div(htmlOutput(ns("outliers")))
           ),
           bslib::nav_panel("Medie",
             h4("Test per la differenza tra medie (t-test, Welch)"),
-            htmlOutput(ns("ttest"))
+            tags$div(htmlOutput(ns("ttest")))
           ),
           bslib::nav_panel("Varianze",
             h4("Test per il rapporto tra varianze (Fisher)"),
-            htmlOutput(ns("ftest"))
+            tags$div(htmlOutput(ns("ftest")))
           )
         )
       )

@@ -1,3 +1,21 @@
+# SIconfronta 1.3.0
+
+* The pdf report is created with Quarto and Typst: LaTeX is no longer required.
+* The Word summary comes from the same template and has the same plots.
+* Confidence intervals in the Word summary have the dash between the two limits.
+* Names and texts provided by the user are printed as they are, without
+  interpreting the Markdown syntax.
+* The versions of Quarto and Typst are included in the report.
+* Artificial delays removed from the creation of the reports. The sessioninfo and
+  rmarkdown packages are no longer direct dependencies.
+* The legend of the plots always shows removed and not removed points.
+* Plots are no longer separated from their captions in the pdf report.
+* Analytes follow the order of the csv file both in the menu and in the reports.
+* The results of the tests are no longer split by the cards of the app.
+* csv files with semicolons and dots are also imported when they have columns of
+  integers.
+* Information pages updated.
+
 # SIconfronta 1.2.1
 
 Calculation fixes: previously issued reports may be affected.

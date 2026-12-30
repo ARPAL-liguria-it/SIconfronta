@@ -539,7 +539,7 @@ ggboxplot_2samples_par <- function(data,
   # colours and axis labels
   rimosso <- NULL
   cols <- c("s\u00EC" = "#999999", "no" = "black")
-  data$rimosso <- factor(data$rimosso, levels = c("s\u00EC", "no"))
+  dt$rimosso <- factor(dt$rimosso, levels = c("s\u00EC", "no"))
   xlabtitle <- group
   ylabtitle <- paste0(response, ifelse(udm != "", paste0(" (", udm, ")"), ""))
 
@@ -572,7 +572,9 @@ ggboxplot_2samples_par <- function(data,
       ),
       width = 0.2,
       # the values must not be changed
-      height = 0
+      height = 0,
+      # removed and not removed points are always in the legend
+      show.legend = TRUE
     ) +
     ggplot2::labs(x = xlabtitle,
                   y = ylabtitle) +

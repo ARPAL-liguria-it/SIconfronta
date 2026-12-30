@@ -576,7 +576,9 @@ ggboxplot_2samples <- function(data,
                                       col = rimosso),
                          width = 0.2,
                          # the values must not be changed
-                         height = 0) +
+                         height = 0,
+                         # removed and not removed points are always in the legend
+                         show.legend = TRUE) +
     ggplot2::labs(x = xlabtitle,
                   y = ylabtitle) +
     ggplot2::scale_color_manual(values = cols,

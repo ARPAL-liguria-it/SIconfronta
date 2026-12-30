@@ -563,7 +563,11 @@ mod_loadfile02_server <- function(id, r) {
     parlist <- reactive({
       req(input$parvar)
 
-      datafile()[[input$parvar]] |> unique()
+      # the order of the file is used for the menu and for the report
+      datafile()[[input$parvar]] |>
+        as.character() |>
+        unique() |>
+        (\(x) factor(x, levels = x))()
     })
 
 

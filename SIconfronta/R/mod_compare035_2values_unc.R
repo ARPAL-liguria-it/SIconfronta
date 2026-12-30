@@ -70,7 +70,7 @@ mod_compare035_2values_unc_output_ui <- function(id) {
 
           bslib::nav_panel("Differenze",
             h4("Confronto tra valori (E number)"),
-            htmlOutput(ns("ttest"))
+            tags$div(htmlOutput(ns("ttest")))
           )
         )
       )

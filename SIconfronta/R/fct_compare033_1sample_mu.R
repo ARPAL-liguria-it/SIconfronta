@@ -318,7 +318,9 @@ ggboxplot_1sample_mu <- function(data,
                                       col = rimosso),
                          width = 0.2,
                          # the values must not be changed
-                         height = 0) +
+                         height = 0,
+                         # removed and not removed points are always in the legend
+                         show.legend = TRUE) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = reference),
                         linetype='dashed') +
     ggplot2::annotate("text",

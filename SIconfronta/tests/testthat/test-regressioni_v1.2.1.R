@@ -199,20 +199,14 @@ test_that("D5: the two groups are always distinct", {
 })
 
 # D6: unsaved analytes shifted the captions ----
-test_that("D6: only saved analytes are used by the templates", {
-  for (i in c("comparison_report.Rmd", "word_report.Rmd")) {
-    code <- tempfile(fileext = ".R")
-    template <- readLines(app_sys("rmd", i), encoding = "UTF-8")
-    lines <- template[grep("^analytes <- ", template):grep("^ordered_analytes <- ", template)]
-    envir <- list2env(list(params = list(
-      loadfile02 = list(parlist = factor(c("PIOMBO", "ZINCO", "CADMIO"))),
-      compare03 = list(myparameter = "CADMIO", CADMIO = list(saved = TRUE),
-                       PIOMBO = list(saved = FALSE), saved_flag = 1,
-                       ZINCO = list(saved = TRUE))
-    )), parent = asNamespace("SIconfronta"))
-    eval(parse(text = lines), envir)
-    expect_equal(envir$ordered_analytes, c("ZINCO", "CADMIO"), info = i)
-  }
+test_that("D6: only saved analytes are used by the report", {
+  results <- report_results(list(
+    loadfile02 = list(parlist = factor(c("PIOMBO", "ZINCO", "CADMIO"))),
+    compare03 = list(myparameter = "CADMIO", CADMIO = list(saved = TRUE),
+                     PIOMBO = list(saved = FALSE), saved_flag = 1,
+                     ZINCO = list(saved = TRUE))
+  ))
+  expect_named(results, c("ZINCO", "CADMIO"))
 })
 
 # D7: the version was the latest GitHub release ----

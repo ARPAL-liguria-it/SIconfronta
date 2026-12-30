@@ -200,7 +200,7 @@ testServer(mod_loadfile02_server,
              # is2values is not_2values
              expect_equal(is2values(), "not_2values")
              # parlist is yields
-             expect_equal(parlist(), factor(c("yield", "load")))
+             expect_equal(parlist(), factor(c("yield", "load"), levels = c("yield", "load")))
 
              session$setInputs(nextbtn = 1,
                                yesbtn = 1)
@@ -209,7 +209,7 @@ testServer(mod_loadfile02_server,
              expect_equal(class(r$loadfile02), "reactivevalues")
              expect_equal(r$loadfile02$data, datafile())
              expect_equal(r$loadfile02$parvar, "analita")
-             expect_equal(r$loadfile02$parlist, factor(c("yield", "load")))
+             expect_equal(r$loadfile02$parlist, factor(c("yield", "load"), levels = c("yield", "load")))
              expect_equal(r$loadfile02$groupvar, "gruppo")
              expect_equal(r$loadfile02$responsevar, "valore")
              expect_equal(r$loadfile02$uncertaintyvar, NULL)

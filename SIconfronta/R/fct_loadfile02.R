@@ -37,30 +37,25 @@ csvimport <- function(mypath){
                                 sep = ";", dec = ",",
                                 header = "auto", stringsAsFactors = TRUE)
 
-    # some csv file may use semicolon as field delimiter and dot as decimal delimiter
-    # to avoid numbers to be imported as character, the numeric columns are counted
-    numcol <- sapply(mydata, is.numeric) |> sum()
+    # some csv file may use semicolon as field delimiter and dot as decimal delimiter:
+    # columns having only numbers separated by a dot are identified
+    is_number <- "^[-+]?[0-9]*[.]?[0-9]+([eE][-+]?[0-9]+)?$"
+    dotcol <- names(mydata)[vapply(mydata, function(x) {
+      is.factor(x) && all(grepl(is_number, levels(x)))
+    }, logical(1))]
 
-    # then the columns with numbers separated by a dot are identified
-    dotcol <- sapply(mydata, function(x) !any(grepl("[^0-9.]", x)))
+    # dots are not converted if commas are used as decimal separator in other
+    # columns: in that case 1.234 could be one thousand two hundred thirty-four
+    commacol <- vapply(mydata, is.double, logical(1))
 
-    # only when numbers separated by dots are identified in character columns,
-    # they are converted to numeric
-    if(numcol == 0 && sum(dotcol) != 0) {
-      mydata[, (names(dotcol)[dotcol]) := lapply(.SD,
-                                                 # character are imported as factors, and to convert to numeric
-                                                 # this little trick is required
-                                                 function (x) as.numeric(levels(x))[x]),
+    if (!any(commacol) && length(dotcol) != 0) {
+      mydata[, (dotcol) := lapply(.SD, function(x) as.numeric(levels(x))[x]),
              .SDcols = dotcol]
-
-    } else {
-
-      mydata
-
     }
 
-  }
+    mydata
 
+  }
 
 }
 

@@ -10,7 +10,7 @@
 
 SIconfronta è un'applicazione sviluppata in R e Shiny per supportare il **confronto statistico tra risultati di misura**, con particolare riferimento al confronto tra medie, varianze e valori accompagnati da incertezza di misura.
 
-L'applicazione permette di analizzare più analiti consecutivamente e di raccogliere i risultati in un report PDF.
+L'applicazione permette di analizzare più analiti consecutivamente e di raccogliere i risultati in un report PDF e in un riepilogo Word modificabile.
 
 Il progetto è sviluppato da **ARPAL – Agenzia Regionale per la Protezione dell'Ambiente Ligure** e utilizza R/Shiny per rendere espliciti e riproducibili i calcoli statistici alla base dei confronti.
 
@@ -41,7 +41,7 @@ L'applicazione comprende funzioni per:
 * confronto mediante **En** quando sono disponibili valori e relative incertezze;
 * confronto delle varianze mediante test **F**;
 * confronto di una varianza con un valore assegnato mediante test **chi-quadro**;
-* generazione automatica di un report PDF.
+* generazione automatica di un report PDF e di un riepilogo Word, con Quarto e Typst.
 
 L'applicazione è organizzata in una sequenza guidata:
 
@@ -84,8 +84,8 @@ I dati vengono forniti mediante file CSV.
 
 Il formato prevede:
 
-* separatore dei campi: `,`;
-* separatore decimale: `.`;
+* separatore dei campi `,` e separatore decimale `.`, oppure separatore dei campi `;` e separatore decimale `,` o `.`;
+* nessuna cella vuota;
 * uno o più analiti;
 * numero di osservazioni dipendente dal tipo di confronto.
 
@@ -158,7 +158,7 @@ SIconfronta è sviluppato come pacchetto R con struttura **golem** e comprende u
 
 I test vengono eseguiti automaticamente durante il ciclo di sviluppo attraverso **GitHub Actions**.
 
-Il progetto comprende più di **650 test automatici** e una copertura del codice intorno al **93%**.
+Il progetto comprende più di **950 test automatici** e una copertura del codice intorno al **93%**.
 
 I test hanno lo scopo di verificare il comportamento atteso delle funzioni e dell'applicazione e di individuare regressioni durante lo sviluppo e la manutenzione.
 

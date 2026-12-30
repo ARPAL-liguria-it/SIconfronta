@@ -352,14 +352,16 @@ ggboxplot_1sample_sigma <- function(data,
                                       col = rimosso),
                          width = 0.2,
                          # the values must not be changed
-                         height = 0) +
+                         height = 0,
+                         # removed and not removed points are always in the legend
+                         show.legend = TRUE) +
     ggplot2::geom_hline(ggplot2::aes(yintercept = data_mean + c(-2, 2) *reference),
                         linetype = 'dashed') +
     ggplot2::annotate("text",
                       label = paste0(reflabel, " = ", "media", c(" - 2 \u00D7 ", " + 2 \u00D7 "), reference, " ", udm),
                       x = 1.8,
                       y = data_mean + c(-2, 2) * reference,
-                      vjust = c(-1, +1),
+                      vjust = c(-1, +2),
                       hjust = 1) +
     ggplot2::labs(x = xlabtitle,
                   y = ylabtitle) +

@@ -48,6 +48,29 @@ sprintf("%.*f", signiftodigits(number, sigfig), number)
 
 }
 
+#' Escape the text among the HTML tags
+#'
+#' @description Characters with a meaning in markdown are escaped, except for the
+#'  ones used by the HTML tags handled by \code{htmltormarkdown}.
+#'
+#' @param htmlstring a character value.
+#'
+#' @return a character value.
+#'
+#' @noRd
+escape_untagged <- function(htmlstring) {
+  tags <- "</?(h4|h5|ul|li|b|i|br)>|<sub>n</sub>|<sup>2</sup>"
+  position <- gregexpr(tags, htmlstring)
+
+  text <- regmatches(htmlstring, position, invert = TRUE)[[1]]
+  text <- gsub("([\\\\`*_$@#\\[\\]{}<>~^|\"'])", "\\\\\\1", text, perl = TRUE)
+  # dashes and dots would be merged in a single symbol
+  text <- gsub("(?<=-)-", "\\\\-", text, perl = TRUE)
+  text <- gsub("(?<=\\.)\\.", "\\\\.", text, perl = TRUE)
+
+  paste0(text, c(regmatches(htmlstring, position)[[1]], ""), collapse = "")
+}
+
 #' Conversion of an HTML formatted string to a RMarkdown string
 #'
 #' @description The function substitutes some common HTML tag to their
@@ -72,7 +95,8 @@ htmltormarkdown <- function(htmlstring){
 
   } else {
 
-  htmlstring |>
+  # the other texts, such as the names provided by the user, are printed as they are
+  escape_untagged(htmlstring) |>
     (\(x) gsub("<h4>", "\n###", x) )() |>
     (\(x) gsub(" </h4>", "  \n" , x) )() |>
     (\(x) gsub("<h5>", "\n####", x) )() |>
@@ -83,7 +107,6 @@ htmltormarkdown <- function(htmlstring){
     (\(x) gsub("</li>", "", x) )() |>
     (\(x) gsub("\u03b1", "$\\\\alpha$", x) )() |>
     (\(x) gsub("\u03bd", "$\\\\nu$", x) )() |>
-    (\(x) gsub("\u2013", "\\\\textendash\\\\", x) )() |>
     (\(x) gsub("\u21e8", "\n $\\\\Rightarrow$", x) )() |>
     (\(x) gsub("\u00b1", "$\\\\pm$", x) )() |>
     (\(x) gsub("R\u00B2", "$\\\\mathrm{R}^2$", x) )() |>
@@ -98,27 +121,6 @@ htmltormarkdown <- function(htmlstring){
     (\(x) gsub("\u03C7<sup>2</sup>", "$\\\\chi^2$", x) )() |>
     (\(x) gsub("\u03C7\u00B2", "$\\\\chi^2$", x) )()
   }
-}
-
-#' Rendering of an RMarkdown report
-#'
-#' @description The function passes some parameters to a RMarkdown file for
-#'  automatic reporting.
-#'
-#' @param input the {rmd} report template.
-#' @param output a temporary file for writing the content of the new report.
-#' @param params the parameters to be passed to the remport template.
-#'
-#' @return the function passes the parameters to a {Rmd} report template.
-#'
-#' @noRd
-#' @importFrom rmarkdown render
-render_report <- function(input, output, params) {
-  rmarkdown::render(input,
-                    output_file = output,
-                    params = params,
-                    envir = new.env(parent = globalenv())
-                    )
 }
 
 #' {\%notin\%} operator
