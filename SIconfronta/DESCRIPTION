@@ -1,12 +1,12 @@
 Package: SIconfronta
 Title: SIconfronta
-Version: 1.2.0
-Date: 2024-01-16
+Version: 1.3.0
+Date: 2026-12-30
 Authors@R: person('Andrea', 'Bazzano', email = 'andrea.bazzano@arpal.liguria.it', role = c('cre', 'aut'),
                   comment = c(ORCID = "0000-0002-9353-3919"))
 Description: SIconfronta provides a Shiny application for comparing means and variances for one or two indipendent samples.
-URL: https://andreabz.github.io/SIconfronta/, https://github.com/andreabz/SIconfronta
-BugReports: https://github.com/andreabz/SIconfronta/issues
+URL: https://ARPAL-liguria-it.github.io/SIconfronta/, https://github.com/ARPAL-liguria-it/SIconfronta
+BugReports: https://github.com/ARPAL-liguria-it/SIconfronta/issues
 License: AGPL (>= 3)
 Imports: 
     bslib,
@@ -15,24 +15,22 @@ Imports:
     data.table,
     DT,
     ggplot2,
-    gh,
     golem (>= 0.4.1),
+    knitr,
     markdown,
     plotly,
+    processx,
     rcmdcheck,
-    rmarkdown,
-    sessioninfo,
     shiny (>= 1.7.5),
     shinyjs,
     stats,
-    testthat
+    testthat,
+    utils
 Encoding: UTF-8
 LazyData: true
 RoxygenNote: 7.3.1
-Suggests: 
-    knitr
 Config/testthat/edition: 3
-VignetteBuilder: knitr
+SystemRequirements: Quarto (>= 1.6)
 Depends: 
     R (>= 2.10)
 Language: it-IT

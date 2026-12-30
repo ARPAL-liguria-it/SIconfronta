@@ -244,8 +244,8 @@ fct_ttest_2samples <- function(data,
   mysummary <- do.call(data.frame, aggregate(myformula, data, summary_function))
   colnames(mysummary) <- c(group, "n", "mean", "sd")
   # get the group with higher mean
-  max_mean <- mysummary[[group]][which.max(mysummary$mean)]
-  min_mean <- mysummary[[group]][which.min(mysummary$mean)]
+  max_mean <- mysummary[[group]][extremes(mysummary$mean)[["max"]]]
+  min_mean <- mysummary[[group]][extremes(mysummary$mean)[["min"]]]
   higher_mean <- data[which(data[[group]] == max_mean),][[response]]
   lower_mean <- data[which(data[[group]] == min_mean),][[response]]
   # # t-test results
@@ -255,9 +255,9 @@ fct_ttest_2samples <- function(data,
   diffconfint <- c(NA, NA)
   diffconfint[1] <- ttest$conf.int[1] |> format_sigfig()
   diffconfint[2] <- ttest$conf.int[2] |> format_sigfig()
-  tvalue <- ttest$statistic |> (\(x) sprintf("%.4f", x))()
+  tvalue <- ttest$statistic |> unname()
   dof <- ttest$parameter
-  tcritical <- stats::qt(alpha, dof) |> (\(x) sprintf("%.4f", x))()
+  tcritical <- stats::qt(alpha, dof) |> unname()
   pvalue <- ttest$p.value |> (\(x) sprintf("%.4f", x))()
 
   # Being clear with some text
@@ -281,6 +281,7 @@ fct_ttest_2samples <- function(data,
                       "greater" = sprintf("la media di %s non \u00E8 statisticamente maggiore della media di %s", max_mean, min_mean)
   )
 
+  # numbers are compared before being formatted as text
   result <- ifelse(tvalue < tcritical, negative, positive)
 
   list(hypotheses = c("h0" = h0_text,
@@ -290,8 +291,8 @@ fct_ttest_2samples <- function(data,
                       "uprci" = diffconfint[2]),
        test = c("dof" = dof |> (\(x) sprintf("%.4f", x))(),
                 "alpha" = (1 - alpha) |> (\(x) sprintf("%.3f", x))(),
-                "tsper" = unname(tvalue),
-                "ttheo" = tcritical,
+                "tsper" = tvalue |> (\(x) sprintf("%.4f", x))(),
+                "ttheo" = tcritical |> (\(x) sprintf("%.4f", x))(),
                 "pvalue" = pvalue),
        result = result)
 
@@ -378,8 +379,8 @@ fct_ftest_2samples <- function(data,
   mysummary <- do.call(data.frame, stats::aggregate(myformula, data, summary_function))
   colnames(mysummary) <- c(group, "n", "mean", "sd")
   # get the group with higher sd
-  max_sd <- mysummary[[group]][which.max(mysummary$sd)]
-  min_sd <- mysummary[[group]][which.min(mysummary$sd)]
+  max_sd <- mysummary[[group]][extremes(mysummary$sd)[["max"]]]
+  min_sd <- mysummary[[group]][extremes(mysummary$sd)[["min"]]]
   higher_sd <- data[which(data[[group]] == max_sd),][[response]]
   lower_sd <- data[which(data[[group]] == min_sd),][[response]]
   # # F-test results
@@ -393,7 +394,7 @@ fct_ftest_2samples <- function(data,
   dof <- ftest$parameter |> unname() # numerator and denominator
   fcritical <- c(stats::qf(1-alpha, dof[[1]], dof[[2]]),
                  stats::qf(alpha, dof[[1]], dof[[2]])) |> round(5)
-  pvalue <- ftest$p.value |> (\(x) sprintf("%.4f", x))()
+  pvalue <- ftest$p.value
 
   # Being clear with some text
   h0_text <- switch (alternative,
@@ -437,7 +438,7 @@ fct_ftest_2samples <- function(data,
                 "alpha" = (1 - alpha) |> (\(x) sprintf("%.3f", x))(),
                 "fsper" = unname(fvalue),
                 "ftheo" = ftheo,
-                "pvalue" = pvalue),
+                "pvalue" = pvalue |> (\(x) sprintf("%.4f", x))()),
        result = unname(result))
 
 }
@@ -573,7 +574,11 @@ ggboxplot_2samples <- function(data,
                          ggplot2::aes(x = !!quo_group,
                                       y = !!quo_response,
                                       col = rimosso),
-                         width = 0.2) +
+                         width = 0.2,
+                         # the values must not be changed
+                         height = 0,
+                         # removed and not removed points are always in the legend
+                         show.legend = TRUE) +
     ggplot2::labs(x = xlabtitle,
                   y = ylabtitle) +
     ggplot2::scale_color_manual(values = cols,

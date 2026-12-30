@@ -9,11 +9,11 @@ output: html_document
 Il software SIconfronta è stato sviluppato per ARPAL allo scopo di effettuare confronti
 di medie e varianze tra:
 * due serie di misure;
-* una serie di misure e un valore noto esattamente;
+* una serie di misure e un valore noto esattamente, di media o di deviazione standard;
 * due valori dotati di incertezze estese.
 
 Il software permette di sottoporre a test sequenziali più di un analita, riassumendo
-i risultati in un unico report in formato pdf.
+i risultati in un unico report in formato pdf e in un riepilogo Word modificabile.
 
 #### Cosa può fare SIconfronta?
 * ottenere statistiche di base sulle serie di valori;
@@ -23,12 +23,14 @@ i risultati in un unico report in formato pdf.
 
 * effettuare un test per il confronto delle medie ( $t$-test, Welch test o calcolo dell' $E_n$ );
 * effettuare un test per il confronto delle varianze ( $F$-test o $\chi^2$-test) ;
-* esportare i risultati in un report .pdf.
+* esportare i risultati in un report .pdf o in un riepilogo .docx.
 
 #### Di cosa ha bisogno SIconfronta?
 Un file .csv con il punto (.) come separatore decimale e la virgola (,) come 
 separatore di campo, oppure con la virgola (,) come separatore decimale e il punto
 e virgola come separatore di campo (;).
+Tutte le celle devono essere compilate: i file con celle vuote vengono rifiutati, indicando
+la riga e la colonna da correggere.
 Ogni colonna presente nel file deve avere un'intestazione testuale ma il numero
 e la tipologia di colonne dipende dallo scopo:
 
@@ -78,6 +80,23 @@ Ti servirà organizzare il file con:
 Inoltre, nel corso dell'esecuzione dei test si dovranno inserire:
   * il nome da assegnare al valore noto;
   * il valore noto con cui operare il confronto.
+  
+La serie di misure potrà avere da un minimo di 5 a un massimo di 30 valori 
+per ogni coppia formata dall'identificativo dell'analita e del gruppo.
+</details>
+
+<details>
+<summary> se vuoi confrontare la deviazione standard di una serie di misure con un valore noto,
+clicca qui </summary>
+
+Ti servirà organizzare il file con:
+  * una colonna testuale con i nomi degli analiti di interesse;
+  * una colonna testuale con il nome del gruppo di appartenenza dei valori disponibili;
+  * una colonna numerica con i valori delle misure.
+    
+Inoltre, nel corso dell'esecuzione dei test si dovranno inserire:
+  * il nome da assegnare al valore noto;
+  * la deviazione standard nota con cui operare il confronto.
   
 La serie di misure potrà avere da un minimo di 5 a un massimo di 30 valori 
 per ogni coppia formata dall'identificativo dell'analita e del gruppo.
@@ -201,8 +220,8 @@ Nel caso si voglia modificare un risultato già salvato:
 
   1. completare i campi con le informazioni accessorie;
   2. selezionare le sezioni da includere nel report;
-  3. cliccare su _Crea il report_;
-  4. aspettare che il file .pdf compaia tra i file scaricati.
+  3. cliccare su _Crea un report archiviabile_ per il file pdf o su _Crea un riepilogo modificabile_ per il file Word;
+  4. aspettare che il file compaia tra i file scaricati.
   
 </details>
 <br>
@@ -213,14 +232,12 @@ SIconfronta è basato sull'ambiente software R e molte delle sue funzioni sono u
 in ambito professionale da milioni di persone, da circa 30 anni.
 
 La correttezza dei risultati forniti dalle funzioni impiegate da SIconfronta, l'interazione
-tra le funzioni e la stabilità dell'interfaccia utente, sono oggetto di oltre 650 test.
+tra le funzioni e la stabilità dell'interfaccia utente, sono oggetto di oltre 950 test.
 Tali test sono eseguiti in automatico a ogni nuovo rilascio di versione.
 
-L'esito dei controlli del 2024-05-10 per la versione 1.2.0,
-è riassunto nelle seguenti etichette aggiornate automaticamente:
-<!-- badges: start -->
-[![R-CMD-check](https://github.com/andreabz/SIconfronta/actions/workflows/check-standard.yaml/badge.svg)](https://github.com/andreabz/SIconfronta/actions/workflows/check-standard.yaml) [![test-coverage](https://github.com/andreabz/SIconfronta/actions/workflows/test-coverage.yaml/badge.svg)](https://github.com/andreabz/SIconfronta/actions/workflows/test-coverage.yaml)
-<!-- badges: end -->
+L'esito dei controlli è consultabile, per ogni versione, nella
+[pagina dedicata su GitHub](https://github.com/ARPAL-liguria-it/SIconfronta/actions).
+La versione in uso è indicata nella scheda _Scopo_ e in ogni report.
 
 Infine, il software SIconfronta è ospitato all'interno di un server ad accesso controllato
 e non soggetto ad aggiornamento o modifiche non intenzionali.

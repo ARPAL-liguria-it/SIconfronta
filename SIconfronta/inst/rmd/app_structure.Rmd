@@ -12,7 +12,7 @@ output:
 
 SIconfronta è un'applicazione web scritta con il linguaggio R, utilizzando la libreria `shiny` e il *framework* offerto dalla libreria `golem`.
 
-L'applicazione è suddivisa in moduli che svolgono operazioni concettualmente diverse e sequenziali all'interno dell'applicazione. Ad ogni esecuzione dell'applicazione, ogni modulo legge e scrive le informazioni necessarie all'applicazione in una lista `r`. Infine, la lista è passata a un file RMarkdown che viene compilato per la produzione di un report pdf.
+L'applicazione è suddivisa in moduli che svolgono operazioni concettualmente diverse e sequenziali all'interno dell'applicazione. Ad ogni esecuzione dell'applicazione, ogni modulo legge e scrive le informazioni necessarie all'applicazione in una lista `r`. Infine, la lista è passata a un modello Quarto, unico per i due formati, che viene compilato per la produzione di un report pdf o di un riepilogo Word.
 
 In termini generali, ogni modulo richiama al suo interno delle funzioni che si occupano di trasformare i valori in ingresso, nei desiderati valori di uscita.
 
@@ -23,7 +23,7 @@ Di seguito vengono elencati i moduli usati dall'applicazione:
 -   `mod_aim01`: inizializza l'applicazione e permette all'utente la scelta dello scopo dell'analisi.
 -   `mod_loadfile02`: permette il caricamento del file csv contenente i dati, controlla che la struttura dei dati sia corretta e coerente con lo scopo dell'analisi e permette di identificare le colonne del dataset che contengono le diverse informazioni necessarie allo svolgimento dell'analisi.
 -   `mod_compare03`: permette la selezione di un parametro di interesse e il salvataggio dei risultati dell'analisi, in funzione dello scopo selezionato dall'utente. La produzione dei risultati dell'analisi viene eseguita da sottomoduli specializzati e differenziati per scopo.
--   `mod_report04`: permette l'aggiunta di informazioni di contesto all'analisi, la selezione dei risultati di interesse e la produzione di un report pdf.
+-   `mod_report04`: permette l'aggiunta di informazioni di contesto all'analisi, la selezione dei risultati di interesse e la produzione di un report pdf e di un riepilogo Word modificabile.
 
 La stabilità e la correttezza delle funzionalità offerte dai moduli è oggetto di validazione automatizzata a ogni nuovo rilascio di aggiornamenti dell'applicazione SIconfronta.
 
@@ -37,7 +37,7 @@ Di seguito si riportano le principali funzioni utilizzate nella produzione dei r
     In ingresso richiede un vettore di valori numerici, mentre in uscita produce una lista composta dal valore della statistica del test ( $W$ ), il $p$-value associato al test e un testo con l'esito del test.
 
 -   `fct_gesd`: esegue il test per l'identificazione dei valori anomali *generalized extreme studentized deviates test* (GESD).\
-    In ingresso richiede un vettore di valori numerici, il livello di significatività a cui eseguire il test e un valore opzionale con il numero massimo di valori anomali da ricercare. Per quest'ultimo parametro, il valore prestabilito è di un terzo del numero totale di valori.\
+    In ingresso richiede un vettore di valori numerici, il livello di significatività a cui eseguire il test e un valore opzionale con il numero massimo di valori anomali da ricercare. Per quest'ultimo parametro, il valore prestabilito è di due noni del numero totale di valori, arrotondati all'intero.\
     In uscita produce una lista composta dai seguenti elementi:
 
     -   una tabella composta dai valori numerici in ingresso ( $I$ ), il valore della statistica del test per ogni singolo valore ( $R$ ), il valore critico del test per ogni valore testato ( $\lambda$ ) e valore binario che identifica la presenza di valori anomali (*outliers*).

@@ -96,10 +96,10 @@ testServer(
                 c('alternative', 'click', 'data',
                   'ftest', 'label2', 'mean2',
                   'normality', 'outliers', 'parameter',
-                  'plotlyboxplot', 'significance', 'summary',
+                  'plotlyboxplot', 'sufficient', 'significance', 'summary',
                   'ttest', 'udm'),
                 ignore.order = TRUE)
-    expect_length(names(r$compare03x), 14)
+    expect_length(names(r$compare03x), 15)
 })
 
 test_that("module compare033 for 1 sample input ui works", {

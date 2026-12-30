@@ -131,7 +131,7 @@ I valori vengono organizzati nella seguente tabella:
 3.  nella scheda *Confronti* si seleziona l'ipotesi alternativa $\neq$,
     il livello di confidenza 95% e si visualizzano i risultati ottenuti;
 4.  nella scheda *Report* si procede all'eventuale creazione di un
-    resoconto in formato pdf.
+    resoconto in formato pdf o Word.
 
 I risultati riguardanti il boro mostrano come le serie di dati ottenuti
 dai due operatori siano compatibili con una distribuzione normale ( $W$
@@ -210,7 +210,7 @@ La tabella dei dati viene così organizzata:
     alternativa $\neq$, il livello di confidenza 95%, si preme Calcola e
     si visualizzano i risultati ottenuti;
 4.  nella scheda *Report* si procede all'eventuale creazione di un
-    resoconto in formato pdf.
+    resoconto in formato pdf o Word.
 
 Le serie di dati fornita è compatibile con una distribuzione normale (
 $W$ = 0.957, $p$-value = 0.7461) e risulta essere priva di valori
@@ -286,7 +286,7 @@ maggiore del valore nominale, organizza i dati nel seguente modo:
     Seleziona l'ipotesi alternativa $>$, il livello di confidenza 95%,
     preme Calcola e visualizza i risultati ottenuti;
 4.  nella scheda *Report* procede all'eventuale creazione di un
-    resoconto in formato pdf.
+    resoconto in formato pdf o Word.
 
 Le serie di dati fornita è compatibile con una distribuzione normale (
 $W$ = 0.957, $p$-value = 0.7707) e risulta essere priva di valori
@@ -374,7 +374,7 @@ di valori e sistema i dati nella seguente tabella:
     Seleziona l'ipotesi alternativa $\neq$, il livello di confidenza
     95%, preme Calcola e visualizza i risultati ottenuti;
 4.  nella scheda *Report* procede all'eventuale creazione di un
-    resoconto in formato pdf.
+    resoconto in formato pdf o Word.
 
 Le serie di dati fornita per l'analita berillio è compatibile con una
 distribuzione normale ( $W$ = 0.958, $p$-value = 0.7604) e risulta
@@ -425,8 +425,8 @@ successiva analisi, ottenendo i seguenti risultati: 1.76, 2.08, 2.04,
 La media della serie di misure e la deviazione standard sono
 rispettivamente pari a 1.97 e 0.13 $\mathrm{\mu g/l}$, indicando un RSD%
 pari al 6.5%. Al livello medio di concentrazione determinato,
-l'obiettivo di un RSD inferiore al 10% si traduce in una deviazione
-standard inferiore a 0.10 $\mathrm{\mu g/l}$.
+l'obiettivo di un RSD non superiore al 5% si traduce in una deviazione
+standard non superiore a 0.10 $\mathrm{\mu g/l}$.
 
 La tabella dei dati viene così organizzata:
 
@@ -446,14 +446,14 @@ La tabella dei dati viene così organizzata:
 1.  Nella scheda *Scopo* di SIconfronta seleziona la quarta opzione;
 2.  nella scheda *Dati* seleziona il file con la tabella dei dati in
     formato csv. Identifica le colonne relative alle informazioni sugli
-    analiti, gruppo e risposte rispettivamente come "analita", "valore"
+    analiti, gruppo e risposte rispettivamente come "analita", "scopo"
     e "misura";
 3.  nella scheda *Confronti* digita "riferimento" e 0.10 rispettivamente
     nei campi Nome del valore di riferimento e Deviazione standard di
     riferimento. Seleziona l'ipotesi alternativa $>$, il livello di
     confidenza 95%, preme Calcola e visualizza i risultati ottenuti;
 4.  nella scheda *Report* procede all'eventuale creazione di un
-    resoconto in formato pdf.
+    resoconto in formato pdf o Word.
 
 Le serie di dati fornita è compatibile con una distribuzione normale (
 $W$ = 0.957, $p$-value = 0.7461) e risulta essere priva di valori
@@ -516,7 +516,7 @@ $\mathrm{\mu g/l}$):
 3.  nella scheda *Confronti* si visualizzano i risultati ottenuti per i
     vari analiti;
 4.  nella scheda *Report* si procede all'eventuale creazione di un
-    resoconto in formato pdf.
+    resoconto in formato pdf o Word.
 
 I valori misurati evidenziano concentrazioni non statisticamente
 differenti di arsenico e cadmio nei due comuni ( $E_n$ pari
